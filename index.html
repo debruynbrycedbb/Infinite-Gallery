@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Infinite Gallery · Bryce de Bruyn Photography</title>
+  <meta name="description" content="Drift through an endless space of Bryce de Bruyn's travel photographs: drag to look around, scroll to move deeper, click a photo to see where it was taken.">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:title" content="Infinite Gallery · Bryce de Bruyn Photography">
+  <meta property="og:description" content="An endless space of travel photographs by Bryce de Bruyn.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg?v=1" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,400&family=Manrope:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/style.css?v=1">
+  <link rel="preload" href="photos.json?v=1" as="fetch" crossorigin>
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" } }
+  </script>
+</head>
+<body>
+  <h1 class="visually-hidden">Infinite Gallery: photographs by Bryce de Bruyn</h1>
+
+  <canvas class="stage" id="stage" role="img" aria-label="An endless space of floating travel photographs. Drag or use the arrow keys to look around, scroll or press W and S to move through. Click a photo to open it."></canvas>
+
+  <header class="bar">
+    <div class="bar-tools">
+      <button class="tool" type="button" id="btn-fullscreen" aria-label="Enter full screen" hidden>
+        <svg class="icon-expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>
+        <svg class="icon-collapse" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 11h-6V5M5 13h6v6M13 11l7-7M11 13l-7 7"/></svg>
+      </button>
+      <button class="tool" type="button" id="btn-reset" aria-label="Fly back to the start">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></svg>
+      </button>
+    </div>
+
+    <a class="brand" href="https://bdbphotography.site/" aria-label="Bryce de Bruyn Photography: open the photography globe">
+      <span class="brand-mark" aria-hidden="true"><span>B</span><span class="brand-slash"></span><span class="brand-dim">D</span><span>B</span></span>
+    </a>
+  </header>
+
+  <p class="hint" id="hint" aria-hidden="true">
+    <span class="hint-mouse">Drag to look around · Scroll to move through</span>
+    <span class="hint-touch">Drag to look around · Pinch to move through</span>
+  </p>
+
+  <dialog class="viewer" id="viewer" aria-labelledby="viewer-title">
+    <figure class="viewer-figure">
+      <img class="viewer-img" id="viewer-img" alt="" width="1024" height="683">
+      <figcaption class="viewer-caption">
+        <h2 class="viewer-title" id="viewer-title"></h2>
+        <p class="viewer-place" id="viewer-place"></p>
+        <a class="viewer-link" id="viewer-link" href="https://bdbphotography.site/">See it on the globe <span aria-hidden="true">→</span></a>
+      </figcaption>
+    </figure>
+    <button class="tool viewer-close" type="button" id="viewer-close" aria-label="Close photo">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </dialog>
+
+  <noscript><p class="noscript">This gallery needs JavaScript. You can also see the photos on <a href="https://bdbphotography.site/">bdbphotography.site</a>.</p></noscript>
+
+  <script type="module" src="js/gallery.js?v=1"></script>
+</body>
+</html>
